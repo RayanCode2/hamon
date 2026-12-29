@@ -1,5 +1,7 @@
 # HAMON 刃紋
 
+**[Live demo](https://rayancode2.github.io/hamon/)**
+
 A showcase site for an imaginary katana. The sword is rendered in real-time 3D and stays on screen for the whole page: scrolling draws it, swings it through four cuts, lays it on the floor, then returns it to its scabbard.
 
 ![Close-up of the guard](docs/guard.jpg)
@@ -11,7 +13,7 @@ A showcase site for an imaginary katana. The sword is rendered in real-time 3D a
 
 ## View the site
 
-Open `index.html` in a recent browser with WebGL 2. There is nothing to install: everything is in that one file except the fonts, which load from Google Fonts.
+Visit the [live demo](https://rayancode2.github.io/hamon/), or open `index.html` in a recent browser with WebGL 2. There is nothing to install: everything is in that one file except the fonts, which load from Google Fonts.
 
 ## Highlights
 
