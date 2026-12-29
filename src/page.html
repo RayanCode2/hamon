@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAMON 刃紋 — La lame qui n'existait pas encore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#070708; --washi:#ece4d6; --dim:#a79f92; --faint:#6d675e; --shu:#d8432f; --gold:#cba45a; --line:rgba(236,228,214,.16);
+    --display:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    --body:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;
+    --slow:cubic-bezier(.16,.8,.24,1); --pad:clamp(22px,6vw,104px);
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; background:var(--ink); }
+  body{ color:var(--washi); font-family:var(--body); font-size:17px; line-height:1.75; overflow-x:clip; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--shu); color:#fff; }
+  :focus-visible{ outline:2px solid var(--gold); outline-offset:4px; }
+  p{ text-wrap:pretty; } h1,h2{ text-wrap:balance; }
+
+  /* the scene: fixed behind the whole page */
+  #scene{ position:fixed; inset:0; z-index:0; height:100vh; height:100lvh; }
+  #swordCanvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #scene::after{ content:""; position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 15vw 1vw rgba(0,0,0,.4); }
+  #shade{ position:absolute; inset:0; pointer-events:none; }
+  #shade i{ position:absolute; inset:0; opacity:0; transition:opacity 1.1s ease; }
+  #shade .l{ background:linear-gradient(90deg, rgba(7,7,8,.95) 0%, rgba(7,7,8,.88) 34%, rgba(7,7,8,0) 64%); }
+  #shade .r{ background:linear-gradient(270deg, rgba(7,7,8,.95) 0%, rgba(7,7,8,.88) 34%, rgba(7,7,8,0) 64%); }
+  #shade .b{ background:linear-gradient(0deg, rgba(7,7,8,.80) 0%, rgba(7,7,8,0) 46%); }
+  #shade i.on{ opacity:1; }
+
+  /* opening curtain */
+  #veil{ position:fixed; inset:0; z-index:300; pointer-events:none; }
+  #veil b{ position:absolute; left:0; right:0; height:50.2%; background:#050506; transition:transform 1.5s cubic-bezier(.76,0,.18,1) .35s; }
+  #veil b:first-child{ top:0; } #veil b:nth-child(2){ bottom:0; }
+  #veil span{ position:absolute; left:50%; top:50%; width:min(62vw,640px); height:1px; margin-left:calc(min(62vw,640px)/-2); background:linear-gradient(90deg,transparent,#dfe8ff 50%,transparent); transform:scaleX(.12); opacity:.55; transition:transform .8s var(--slow), opacity .7s ease .5s; animation:breathe 1.6s ease-in-out infinite alternate; }
+  @keyframes breathe{ to{ opacity:1; } }
+  .ready #veil b:first-child{ transform:translateY(-101%); } .ready #veil b:nth-child(2){ transform:translateY(101%); }
+  .ready #veil span{ transform:scaleX(1.5); opacity:0; animation:none; }
+
+  /* header */
+  nav{ position:fixed; inset:0 0 auto; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:26px var(--pad); transition:transform .6s var(--slow); }
+  nav.away{ transform:translateY(-110%); }
+  .logo{ font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:.08em; }
+  .logo em{ font-style:normal; color:var(--shu); margin-left:.35em; }
+  .nav-cta{ font-size:15px; padding:4px 0; background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 1px no-repeat; transition:background-size .5s var(--slow), color .3s; }
+  .nav-cta:hover{ color:var(--gold); background-size:0 1px; background-position:100% 100%; }
+
+  /* chapter rail */
+  #rail{ position:fixed; right:calc(var(--pad)*.32); top:50%; z-index:90; transform:translateY(-50%); list-style:none; display:grid; gap:2px; }
+  #rail a{ display:grid; place-items:center; width:36px; height:36px; font-family:var(--display); font-size:15px; color:var(--faint); transition:color .5s, transform .5s var(--slow); position:relative; }
+  #rail a:hover{ color:var(--washi); }
+  #rail a[aria-current]{ color:var(--shu); transform:scale(1.5); }
+  #rail a span{ position:absolute; right:42px; white-space:nowrap; font:14px/1 var(--body); color:var(--washi); opacity:0; transform:translateX(8px); transition:.35s var(--slow); pointer-events:none; }
+  #rail a:hover span, #rail a:focus-visible span{ opacity:1; transform:none; }
+
+  main{ position:relative; z-index:2; }
+
+  /* masks for the lines of the titles */
+  .w{ display:inline-block; overflow:hidden; vertical-align:top; padding:.08em .04em .2em; margin:-.08em -.04em -.2em; }
+  .w>i{ display:inline-block; font-style:normal; transform:translateY(118%) rotate(4deg); transform-origin:0 100%; transition:transform 1.15s var(--slow); transition-delay:calc(var(--i)*55ms); }
+  .on .w>i, .ready .hero .w>i{ transform:none; }
+
+  /* opening */
+  .hero{ height:100vh; height:100svh; position:relative; }
+  .hero-in{ position:absolute; left:var(--pad); bottom:clamp(70px,13vh,130px); max-width:62vw; will-change:transform,opacity; }
+  .hero h1{ font-family:var(--display); font-weight:800; font-size:clamp(4rem,14.5vw,14rem); line-height:.95; letter-spacing:-.02em; margin-left:-.04em; }
+  .hero h1 .w>i{ transition-duration:1.7s; transition-delay:calc(1s + var(--i)*90ms); }
+  .hero-sub{ font-family:var(--display); font-size:clamp(1.15rem,2vw,1.6rem); margin-top:26px; color:var(--washi); }
+  .hero-sub em{ font-style:normal; color:var(--shu); }
+  .fadein{ opacity:0; transform:translateY(16px); transition:opacity 1.2s ease 1.9s, transform 1.4s var(--slow) 1.9s; }
+  .ready .fadein{ opacity:1; transform:none; }
+  .side-vertical{ position:absolute; left:var(--pad); top:16vh; writing-mode:vertical-rl; font-family:var(--display); font-size:17px; letter-spacing:.3em; color:var(--gold); }
+  .scroll-cue{ position:absolute; left:50%; bottom:0; width:1px; height:9vh; overflow:hidden; }
+  .scroll-cue::after{ content:""; position:absolute; inset:0; background:linear-gradient(transparent,var(--gold)); animation:drop 2.4s cubic-bezier(.6,0,.2,1) infinite; }
+  @keyframes drop{ 0%{ transform:translateY(-100%);} 60%,100%{ transform:translateY(100%);} }
+
+  /* the performance */
+  .draw-stage{ height:689vh; position:relative; }
+  .draw-sticky{ position:sticky; top:0; height:100vh; height:100svh; pointer-events:none; }
+  .cap{ position:absolute; left:var(--pad); bottom:clamp(48px,9vh,96px); max-width:min(34ch,70vw); font-family:var(--display); font-weight:600; font-size:clamp(1.35rem,2.5vw,2.1rem); line-height:1.35; text-shadow:0 0 30px #000,0 0 8px rgba(0,0,0,.8); }
+  .cap>small{ display:block; font:400 16px/1.4 var(--body); color:var(--gold); margin-bottom:10px; opacity:0; transition:opacity .8s; }
+  .cap.on>small{ opacity:1; }
+  .cap:not(.on) .w>i{ transform:translateY(-118%); transition-duration:.6s; transition-delay:0s; }
+  .cap.pre:not(.on) .w>i{ transform:translateY(118%); }
+
+  /* chapters: pinned while the camera travels */
+  .chapter{ position:relative; height:215vh; }
+  .chapter+.chapter{ margin-top:55vh; }
+  .chapter:first-of-type{ margin-top:0; }
+  .pin{ position:sticky; top:0; height:100vh; height:100svh; padding:96px var(--pad) 56px; display:flex; flex-direction:column; justify-content:center; }
+  .txt{ width:min(500px,38vw); }
+  .right .txt{ margin-left:auto; margin-right:clamp(0px,3vw,60px); }
+  .num{ font-family:var(--display); font-size:1.25rem; color:var(--shu); display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+  .num::after{ content:""; height:1px; width:92px; background:var(--shu); transform:scaleX(0); transform-origin:0 0; transition:transform 1.3s var(--slow) .15s; }
+  .on .num::after{ transform:none; }
+  .num span{ opacity:0; transition:opacity .9s; } .on .num span{ opacity:1; }
+  .chapter h2{ font-family:var(--display); font-weight:700; font-size:clamp(2rem,3.9vw,3.7rem); line-height:1.14; letter-spacing:-.01em; margin-bottom:28px; }
+  .txt p, .fx{ color:#c5bdaf; opacity:0; transform:translateY(22px); transition:opacity .9s ease, transform 1.1s var(--slow); transition-delay:calc(.25s + var(--d,0)*.12s); }
+  .txt p+p{ margin-top:16px; }
+  .on .txt p, .on .fx{ opacity:1; transform:none; }
+  .pin:not(.on) .txt p, .pin:not(.on) .fx{ transition-delay:0s; transition-duration:.45s; }
+  strong{ font-weight:500; color:var(--washi); }
+
+  /* 1. folds */
+  .folds{ margin-top:34px; }
+  .folds canvas{ display:block; width:100%; height:92px; }
+  .folds div{ display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; font-family:var(--display); font-size:1.05rem; color:var(--dim); }
+  .folds b{ font-weight:700; font-size:1.7rem; color:var(--washi); font-variant-numeric:tabular-nums; }
+  .hint{ font-size:15px; color:var(--gold)!important; }
+
+  /* 3. balance */
+  #equilibre .pin{ justify-content:space-between; padding-top:13vh; }
+  #equilibre .top{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(24px,6vw,100px); align-items:end; padding-right:40px; }
+  #equilibre .top .txt{ width:auto; }
+  #equilibre h2{ margin-bottom:0; }
+  #dims{ position:fixed; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; opacity:0; transition:opacity .6s; }
+  #dims.on{ opacity:1; }
+  #dims path{ stroke:var(--washi); stroke-width:1; fill:none; vector-effect:non-scaling-stroke; }
+  #dims path.g{ stroke:var(--gold); }
+  #dims text{ font-family:var(--display); fill:var(--washi); font-size:26px; font-weight:600; text-anchor:middle; }
+  #dims text.s{ font:15px var(--body); fill:var(--dim); }
+  #dims text.g{ fill:var(--gold); }
+  .weight{ text-align:center; font-family:var(--display); font-size:1.15rem; color:var(--dim); } .weight b{ font-size:2rem; color:var(--washi); font-weight:700; margin-right:.3em; }
+
+  /* 4. the cut title */
+  .cut{ position:relative; display:block; }
+  .cut>span{ display:block; transition:transform 1.1s cubic-bezier(.2,.9,.2,1) .62s, opacity .5s ease .1s; opacity:0; }
+  .cut>.a{ clip-path:polygon(-5% -10%,105% -10%,105% 10%,-5% 46%); }
+  .cut>.b{ position:absolute; inset:0; clip-path:polygon(-5% 46%,105% 10%,105% 115%,-5% 115%); }
+  .on .cut>span{ opacity:1; }
+  .on .cut>.a{ transform:translate(4px,-2px); } .on .cut>.b{ transform:translate(-4px,2px); }
+  .cut::after{ content:""; position:absolute; left:0; right:0; top:28%; height:1.5px; background:linear-gradient(90deg,transparent,#9fc0ff 30%,#fff 60%,transparent); transform:rotate(var(--a,-5deg)) scaleX(0); transform-origin:50% 50%; opacity:0; }
+  .on .cut::after{ animation:slash .9s cubic-bezier(.7,0,.2,1) .4s; }
+  @keyframes slash{ 0%{ transform:rotate(var(--a,-5deg)) scaleX(0); opacity:1; } 45%{ transform:rotate(var(--a,-5deg)) scaleX(1.5); opacity:1; } 100%{ transform:rotate(var(--a,-5deg)) scaleX(1.5); opacity:0; } }
+  .hard{ display:flex; gap:44px; margin-top:32px; }
+  .hard div{ font-size:15px; line-height:1.45; color:var(--dim); } .hard b{ display:block; font-family:var(--display); font-size:2.3rem; line-height:1.2; color:var(--washi); font-weight:700; }
+
+  /* 5. */
+  blockquote p{ font-family:var(--display); font-size:clamp(1.2rem,1.75vw,1.6rem); line-height:1.6; color:var(--washi)!important; }
+  blockquote+p{ margin-top:18px; color:var(--gold)!important; font-size:16px; }
+
+  /* 6. */
+  #reserve{ height:auto; min-height:100vh; }
+  #reserve .pin{ position:relative; min-height:100vh; height:auto; }
+  #reserve .txt{ width:min(620px,48vw); }
+  #grid{ display:grid; grid-template-columns:repeat(18,1fr); gap:3px; margin:30px 0 26px; border:0; }
+  #grid button{ aspect-ratio:1; font:500 13px/1 var(--body); font-variant-numeric:tabular-nums; color:var(--dim); background:rgba(236,228,214,.045); border:0; cursor:pointer; opacity:0; transform:scale(.4); transition:opacity .5s ease, transform .6s var(--slow), background .25s, color .25s; transition-delay:calc(var(--k)*6ms),calc(var(--k)*6ms),0s,0s; }
+  .on #grid button{ opacity:1; transform:none; }
+  #grid button:hover{ background:rgba(203,164,90,.35); color:#fff; }
+  #grid button[aria-pressed=true]{ background:var(--shu); color:#fff; }
+  .btn{ display:inline-block; font:500 17px/1.2 var(--body); color:#fff; background:var(--shu); border:0; padding:17px 30px; cursor:pointer; position:relative; overflow:hidden; transition:background .3s; }
+  .btn::before{ content:""; position:absolute; top:0; bottom:0; width:60px; left:-90px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent); transform:skewX(-20deg); }
+  .btn:hover{ background:#e8523d; } .btn:hover::before{ left:110%; transition:left .8s ease; }
+  #said{ min-height:3.5em; margin-top:16px; font-size:16px; color:var(--gold); }
+  footer{ position:relative; z-index:2; padding:30px var(--pad) 34px; font-size:15px; color:var(--dim); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; background:linear-gradient(transparent,rgba(7,7,8,.85)); }
+
+  @media (max-width:860px), (max-aspect-ratio:1/1){
+    body{ font-size:16px; line-height:1.6; }
+    nav{ padding-block:18px; }
+    #rail{ display:none; }
+    .hero-in{ max-width:none; right:var(--pad); } .hero h1{ font-size:clamp(4rem,23vw,11rem); }
+    .draw-stage{ height:535vh; }
+    .pin{ justify-content:flex-end; padding-bottom:34px; }
+    .txt, .right .txt, #reserve .txt{ width:auto; margin:0; max-width:620px; }
+    .chapter h2{ margin-bottom:14px; } .num{ margin-bottom:12px; }
+    .txt p+p{ margin-top:10px; }
+    #shade .l, #shade .r{ background:linear-gradient(0deg, rgba(7,7,8,.95) 0%, rgba(7,7,8,.86) 48%, rgba(7,7,8,0) 74%); }
+    #equilibre .top{ grid-template-columns:1fr; gap:14px; padding-right:0; } #equilibre .pin{ padding-top:88px; }
+    .folds{ margin-top:18px; } .folds canvas{ height:54px; }
+    .hard{ margin-top:16px; } .hard b{ font-size:1.8rem; }
+    #grid{ grid-template-columns:repeat(12,1fr); margin:18px 0; }
+    #dims text{ font-size:20px; } #dims text.s{ font-size:14px; }
+    #reserve .pin{ padding-top:44vh; background:linear-gradient(transparent 26vh, rgba(7,7,8,.86) 48vh); }
+  }
+  @media (max-height:700px) and (min-width:861px){ .chapter h2{ font-size:2.3rem; margin-bottom:16px; } body{ font-size:16px; line-height:1.6; } .folds canvas{ height:56px; } .folds{ margin-top:18px; } }
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation:none!important; transition-duration:.01s!important; transition-delay:0s!important; }
+  }
+</style>
+</head>
+<body>
+<div id="scene"><canvas id="swordCanvas" aria-label="Katana en trois dimensions, animé par le défilement" role="img"></canvas><div id="shade"><i class="l"></i><i class="r"></i><i class="b"></i></div></div>
+<svg id="dims" aria-hidden="true"><path id="dA"/><path id="dB" class="g"/><text id="tA"></text><text id="tAs" class="s">longueur de lame</text><text id="tB" class="g"></text><text id="tBs" class="s">point d'équilibre depuis la garde</text></svg>
+<div id="veil" aria-hidden="true"><b></b><b></b><span></span></div>
+
+<nav id="nav"><a class="logo" href="#top">HAMON<em>刃紋</em></a><a href="#reserve" class="nav-cta">Réserver</a></nav>
+<ul id="rail" aria-label="Chapitres">
+  <li><a href="#drawStage">序<span>Le geste</span></a></li><li><a href="#acier">壱<span>L'acier</span></a></li><li><a href="#hamon">弐<span>Le hamon</span></a></li>
+  <li><a href="#equilibre">参<span>L'équilibre</span></a></li><li><a href="#fil">四<span>Le fil</span></a></li><li><a href="#rituel">伍<span>Le rituel</span></a></li><li><a href="#reserve">終<span>Réserver</span></a></li>
+</ul>
+
+<main id="top">
+<section class="hero">
+  <div class="side-vertical fadein" lang="ja">無双の一振り</div>
+  <div class="hero-in" id="heroIn">
+    <h1 aria-label="HAMON" data-letters>HAMON</h1>
+    <p class="hero-sub fadein">Mille plis. <em>Une âme.</em> Zéro compromis.</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<div class="draw-stage" id="drawStage"><div class="draw-sticky" id="caps">
+  <div class="cap pre" data-from="0" data-to="0.075"><small>Prologue</small><span data-words>Elle ne se montre qu'à ceux qui la méritent.</span></div>
+  <div class="cap pre" data-from="0.085" data-to="0.25"><small>Le dégainement</small><span data-words>Chaque geste du forgeron est resté dans l'acier.</span></div>
+  <div class="cap pre" data-from="0.31" data-to="0.385"><small>Le geste</small><span data-words>Elle ne tranche pas. Elle conclut.</span></div>
+  <div class="cap pre" data-from="0.93" data-to="1.01"><small>Le détail</small><span data-words>Regardez d'assez près, et l'acier raconte son histoire.</span></div>
+</div></div>
+
+<section class="chapter" id="acier" data-shade="l"><div class="pin"><div class="txt">
+  <div class="num"><span lang="ja">壱 鋼</span></div>
+  <h2 data-words>L'acier plié mille fois</h2>
+  <p>Un lingot d'acier au carbone est chauffé, martelé, plié sur lui-même, encore et encore. <strong>Quinze plis</strong> suffisent à créer plus de <strong>32 000 couches</strong> de métal, chacune purgeant les impuretés de la précédente.</p>
+  <p style="--d:1">Le résultat n'est pas un acier plus dur. C'est un acier <strong>plus honnête</strong>, sans défaut caché dans ses couches.</p>
+  <div class="folds fx" style="--d:2"><canvas id="foldC"></canvas><div><span id="foldN">Aucun pli</span><span><b id="foldL">1</b> <span id="foldW">couche</span></span></div></div>
+</div></div></section>
+
+<section class="chapter right" id="hamon" data-shade="r"><div class="pin"><div class="txt">
+  <div class="num"><span lang="ja">弐 刃紋</span></div>
+  <h2 data-words>Une ligne que personne ne peut reproduire</h2>
+  <p>Le hamon, cette ligne ondulée qui sépare le tranchant trempé du dos plus souple de la lame, est la signature de chaque katana. Il naît de l'argile posée avant la trempe, un geste que même les plus grands maîtres ne maîtrisaient qu'après vingt ans.</p>
+  <p style="--d:1">HAMON applique cette argile au <strong>micron près</strong>, guidé par un bras assisté par caméra qui suit le tracé dessiné par notre maître forgeron.</p>
+  <p class="hint" style="--d:2">Bougez la souris ou le doigt : c'est vous qui tenez la lampe.</p>
+</div></div></section>
+
+<section class="chapter" id="equilibre" data-shade="b"><div class="pin">
+  <div class="top"><div class="txt"><div class="num"><span lang="ja">参 釣り合い</span></div><h2 data-words>L'équilibre au dixième de gramme</h2></div>
+  <div class="txt"><p>Un katana ne se juge pas à son tranchant seul, mais au point exact où la lame cesse de peser dans la main. Chaque HAMON est équilibré individuellement, en atelier, jusqu'à ce point précis.</p></div></div>
+  <div class="weight fx" style="--d:4"><b>1,02 kg</b>saya inclus</div>
+</div></section>
+
+<section class="chapter" id="fil" data-shade="l"><div class="pin"><div class="txt">
+  <div class="num"><span lang="ja">四 刃</span></div>
+  <h2 aria-label="Un fil qui tient sa promesse"><span class="cut" id="cut" aria-hidden="true"><span class="a">Un fil qui tient sa promesse</span><span class="b">Un fil qui tient sa promesse</span></span></h2>
+  <p>Testée sur des rouleaux de tatami omote gorgés d'eau, chaque lame HAMON doit réussir <strong>trois coupes nettes consécutives</strong> avant de quitter l'atelier. Chaque exemplaire, pas un sur dix.</p>
+  <p style="--d:1">La trempe différentielle durcit le tranchant et laisse le dos assez souple pour absorber un choc sans se briser.</p>
+  <div class="hard fx" style="--d:2"><div><b>61 HRC</b>au tranchant</div><div><b>40 HRC</b>au dos</div></div>
+</div></div></section>
+
+<section class="chapter right" id="rituel" data-shade="r"><div class="pin"><div class="txt">
+  <div class="num"><span lang="ja">伍 手技</span></div>
+  <h2 data-words>Ce n'est pas un objet qu'on range</h2>
+  <blockquote><p>« Une lame qu'on n'entretient pas s'éteint. Le geste de l'huile de girofle sur l'acier, une fois par mois, est la seule conversation que vous aurez jamais avec elle. »</p></blockquote>
+  <p style="--d:1">Kenji Arata, maître forgeron, atelier HAMON</p>
+  <p style="--d:2">Chaque lame est livrée dans un saya en bois de magnolia laqué à la main, avec un certificat numéroté et signé, un kit d'entretien traditionnel et l'accès à un atelier annuel de réaffûtage à vie.</p>
+</div></div></section>
+
+<section class="chapter" id="reserve" data-shade="l"><div class="pin"><div class="txt">
+  <div class="num"><span lang="ja">終 百八</span></div>
+  <h2 data-words>Choisissez votre numéro</h2>
+  <p>108 exemplaires, comme les 108 désirs terrestres de la tradition bouddhique. Chaque lame est numérotée à la main.</p>
+  <div id="grid" role="group" aria-label="Numéro de l'exemplaire"></div>
+  <div class="fx" style="--d:2"><button class="btn" id="ask" type="button">Demander une réservation</button><p id="said" role="status" style="opacity:1;transform:none"></p></div>
+</div></div></section>
+</main>
+<footer><span>HAMON 刃紋</span><span>Forgé à la main, pensé pour durer sept générations. 2026</span></footer>
+
+<script>
+__THREE_GLOBAL_SCRIPT__
+</script>
+
+<script>
+(function(){
+  const THREE = window.THREE;
+__SCENE_CODE__
+
+  const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+  // titles: one mask per word (per letter for the name)
+  const split = (el, parts, sep) => { const t = el.textContent; el.textContent = ''; if (el.tagName[0] === 'H') el.setAttribute('aria-label', t); parts(t).forEach((w, i) => { const s = document.createElement('span'), n = document.createElement('i'); s.className = 'w'; s.setAttribute('aria-hidden', el.tagName[0] === 'H'); n.style.setProperty('--i', i); n.textContent = w; s.append(n); el.append(s, sep); }); };
+  $$('[data-words]').forEach((e) => split(e, (t) => t.split(' '), ' ')); $$('[data-letters]').forEach((e) => split(e, (t) => [...t], ''));
+
+  // the 108
+  const grid = $('#grid'), ask = $('#ask'), said = $('#said'); let pick = 0;
+  for (let n = 1; n <= 108; n++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.style.setProperty('--k', ((n - 1) % 18) * 3 + Math.floor((n - 1) / 18) * 5); b.setAttribute('aria-pressed', 'false'); grid.append(b); }
+  grid.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; grid.querySelectorAll('[aria-pressed=true]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); pick = +b.textContent; ask.textContent = 'Demander le n° ' + pick; said.textContent = ''; });
+  ask.addEventListener('click', () => { said.textContent = pick ? 'Le n° ' + pick + ' est noté sur cette page. Site de démonstration : aucune demande n\u2019est envoyée.' : 'Choisissez d\u2019abord un numéro dans la grille.'; });
+
+  // folding: every fold doubles the layers
+  const fc = $('#foldC'), fg = fc.getContext('2d'); let foldShown = -1;
+  function drawFolds(n) {
+    if (n === foldShown) return; foldShown = n;
+    const d = Math.min(devicePixelRatio || 1, 2), W = fc.width = Math.max(2, fc.clientWidth * d), H = fc.height = Math.max(2, fc.clientHeight * d), L = Math.pow(2, n), img = fg.createImageData(W, H), px = img.data;
+    const col = (k) => { const q = Math.sin(k * 127.1 + 3.7) * 43758.5453; return q - Math.floor(q); };
+    for (let x = 0; x < W; x++) { const u = x / W, wob = (Math.sin(u * 7 + 1) * 0.030 + Math.sin(u * 17 + 2) * 0.012 + Math.sin(u * 41) * 0.004) * Math.min(1, n / 4), sheen = 0.55 + 0.6 * Math.exp(-Math.pow((u - 0.62) / 0.20, 2));
+      for (let y = 0; y < H; y++) { const v = clamp(y / H + wob * Math.sin(Math.PI * y / H) * 4, 0, 0.99999), a = v * L; let c = 0, m = Math.min(4, Math.max(1, Math.ceil(L / H * 2))); for (let q = 0; q < m; q++) c += col(Math.floor(a + q * L / H / m)); c = n ? 0.32 + (c / m - 0.5) * (0.62 / Math.sqrt(m)) : 0.34;
+        const k = (y * W + x) * 4, g = c * sheen * 330; px[k] = g * 0.95; px[k + 1] = g; px[k + 2] = g * 1.09; px[k + 3] = 255; } }
+    fg.putImageData(img, 0, 0);
+    $('#foldN').textContent = n ? n + (n > 1 ? ' plis' : ' pli') : 'Aucun pli'; $('#foldL').textContent = L.toLocaleString('fr-FR'); $('#foldW').textContent = L > 1 ? 'couches' : 'couche';
+  }
+
+  // the title of chapter 4 is cut along its own diagonal
+  function cutAngle() { const c = $('#cut'); c.style.setProperty('--a', (-Math.atan2(c.offsetHeight * 0.36, c.offsetWidth * 1.1) * 180 / Math.PI) + 'deg'); }
+
+  // --- scroll -> timeline
+  const stage = $('#drawStage'), chapters = $$('.chapter'), caps = $$('.cap'), rail = $$('#rail a'), nav = $('#nav'), heroIn = $('#heroIn'), shades = { l: $('#shade .l'), r: $('#shade .r'), b: $('#shade .b') };
+  let app = null, marks = [], vh = 1, pins = [];
+  const topOf = (e) => e.getBoundingClientRect().top + scrollY;
+  function measure() {
+    vh = innerHeight; const P = { hero: -0.25, max: 1.28, end: 3.14, ch: [1.58, 1.88, 2.18, 2.48, 2.78, 3.08] };
+    const s0 = topOf(stage), s1 = s0 + stage.offsetHeight - vh; marks = [[0, P.hero], [s0, 0], [s1, P.max]]; pins = [];
+    chapters.forEach((c, i) => { const a = topOf(c), b = Math.max(a + c.offsetHeight - vh, a + 1); pins.push([a, b]); marks.push([a, P.ch[i] - 0.05], [b, Math.min(P.end, P.ch[i] + 0.06)]); });
+    const m = root.scrollHeight - vh; if (m < marks[marks.length - 1][0] + 2) { marks[marks.length - 1][0] = m; }
+    foldShown = -1; cutAngle();
+  }
+  function timeline(y) { let i = 0; while (i < marks.length - 2 && y > marks[i + 1][0]) i++; const a = marks[i], b = marks[i + 1]; return a[1] + (b[1] - a[1]) * clamp((y - a[0]) / Math.max(b[0] - a[0], 1), 0, 1); }
+
+  let lastY = -1, prevY = 0, cur = -2;
+  function onScroll(y) {
+    if (y === lastY) return; lastY = y;
+    const p = timeline(y), raw = p / 1.28;
+    const h = clamp(y / (vh * 0.8), 0, 1); heroIn.style.opacity = 1 - h; heroIn.style.transform = `translateY(${-h * 60}px)`;
+    caps.forEach((c) => { const a = +c.dataset.from, b = +c.dataset.to, on = p >= 0 && raw >= a && raw < b && y < pins[0][0] - vh * 0.15; c.classList.toggle('on', on); c.classList.toggle('pre', raw < a); });
+    let act = -1; pins.forEach(([a, b], i) => { if (y > a - vh * 0.38 && (i === pins.length - 1 || y < b + vh * 0.22)) act = i; });
+    chapters.forEach((c, i) => c.firstElementChild.classList.toggle('on', i === act));
+    const sh = act < 0 ? null : chapters[act].dataset.shade; for (const k in shades) shades[k].classList.toggle('on', k === sh);
+    const at = act >= 0 ? act + 1 : (y > vh * 0.5 && y < pins[0][0] ? 0 : -1);
+    if (at !== cur) { if (at >= 0 || y < vh * 0.5) { rail.forEach((r, i) => i === at ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current')); } cur = at; }
+    if (act === 0) drawFolds(Math.round(15 * clamp((y - pins[0][0] + vh * 0.15) / ((pins[0][1] - pins[0][0]) * 0.85), 0, 1)));
+    nav.classList.toggle('away', y > prevY + 2 && y > vh * 0.6 ? true : y < prevY - 2 || y < vh * 0.6 ? false : nav.classList.contains('away')); prevY = y;
+    return p;
+  }
+
+  // --- drawn dimensions, attached to the real sword
+  const dims = $('#dims'), dA = $('#dA'), dB = $('#dB'), txt = ['#tA','#tAs','#tB','#tBs'].map((q) => $(q)); let dimT = 0;
+  function drawDims(dt) {
+    const on = chapters[2].firstElementChild.classList.contains('on') && Math.abs(app.p - 2.185) < 0.075;
+    dims.classList.toggle('on', on); dimT = on ? Math.min(1, dimT + dt / 1.5) : 0; if (!on) return;
+    const e = 1 - Math.pow(1 - dimT, 3), L = 0.725, tip = app.screenOf(0), g = app.screenOf(L), bal = app.screenOf(L - 0.284), o = Math.max(58, innerHeight * 0.085), f = (v) => v.toFixed(1);
+    const y = Math.max(tip[1], g[1]) + o, x = g[0] + (tip[0] - g[0]) * e;
+    dA.setAttribute('d', `M${f(g[0])},${f(y - 7)}V${f(y + 7)}M${f(g[0])},${f(y)}H${f(x)}M${f(x)},${f(y - 7)}V${f(y + 7)}`);
+    const yb = bal[1] - o * 0.95; dB.setAttribute('d', `M${f(bal[0])},${f(bal[1] - 12)}V${f(bal[1] - 12 + (yb - bal[1] + 12) * e)}M${f(bal[0] - 7)},${f(bal[1] - 5)}l7,-9l7,9z`);
+    const put = (t, X, Y, s) => { t.setAttribute('x', f(X)); t.setAttribute('y', f(Y)); if (s !== undefined && t.textContent !== s) t.textContent = s; };
+    const n = (v) => (v * e).toFixed(1).replace('.', ',') + ' cm';
+    put(txt[0], (tip[0] + g[0]) / 2, y + 34, n(73.5)); put(txt[1], (tip[0] + g[0]) / 2, y + 56); put(txt[2], bal[0], yb - 34, n(28.4)); put(txt[3], bal[0], yb - 12);
+  }
+
+  // --- run
+  const canvas = $('#swordCanvas'); let first = 0;
+  const open = () => root.classList.add('ready');
+  const startScene = () => { try { app = initKatanaScene(THREE, canvas, {}); app.setProgress(timeline(scrollY)); window.__katana = app; } catch (e) { console.error('scene init failed', e); open(); } };
+  measure(); onScroll(scrollY);
+  // textures and shaders are prepared behind the curtain; it opens on the first finished picture
+  setTimeout(startScene, 80); setTimeout(open, 15000);
+  addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) dispatchEvent(new PointerEvent('pointermove', { clientX: t.clientX, clientY: t.clientY })); }, { passive: true });
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+    const y = scrollY; onScroll(y);
+    if (app) { app.setProgress(timeline(y)); app.render(dt); drawDims(dt); if (++first === 3) open(); }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  let rz; const re = () => { clearTimeout(rz); rz = setTimeout(() => { measure(); lastY = -1; if (app) app.resize(); }, 120); };
+  addEventListener('resize', re); if (document.fonts && document.fonts.ready) document.fonts.ready.then(re);
+})();
+</script>
+</body>
+</html>
