@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HAMON 刃紋 — La lame qui n'existait pas encore</title>
+<title>HAMON 刃紋: The blade that did not exist yet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -114,10 +114,10 @@
   .hint{ font-size:15px; color:var(--gold)!important; }
 
   /* 3. balance */
-  #equilibre .pin{ justify-content:space-between; padding-top:13vh; }
-  #equilibre .top{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(24px,6vw,100px); align-items:end; padding-right:40px; }
-  #equilibre .top .txt{ width:auto; }
-  #equilibre h2{ margin-bottom:0; }
+  #balance .pin{ justify-content:space-between; padding-top:13vh; }
+  #balance .top{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(24px,6vw,100px); align-items:end; padding-right:40px; }
+  #balance .top .txt{ width:auto; }
+  #balance h2{ margin-bottom:0; }
   #dims{ position:fixed; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; opacity:0; transition:opacity .6s; }
   #dims.on{ opacity:1; }
   #dims path{ stroke:var(--washi); stroke-width:1; fill:none; vector-effect:non-scaling-stroke; }
@@ -170,7 +170,7 @@
     .chapter h2{ margin-bottom:14px; } .num{ margin-bottom:12px; }
     .txt p+p{ margin-top:10px; }
     #shade .l, #shade .r{ background:linear-gradient(0deg, rgba(7,7,8,.95) 0%, rgba(7,7,8,.86) 48%, rgba(7,7,8,0) 74%); }
-    #equilibre .top{ grid-template-columns:1fr; gap:14px; padding-right:0; } #equilibre .pin{ padding-top:88px; }
+    #balance .top{ grid-template-columns:1fr; gap:14px; padding-right:0; } #balance .pin{ padding-top:88px; }
     .folds{ margin-top:18px; } .folds canvas{ height:54px; }
     .hard{ margin-top:16px; } .hard b{ font-size:1.8rem; }
     #grid{ grid-template-columns:repeat(12,1fr); margin:18px 0; }
@@ -185,14 +185,14 @@
 </style>
 </head>
 <body>
-<div id="scene"><canvas id="swordCanvas" aria-label="Katana en trois dimensions, animé par le défilement" role="img"></canvas><div id="shade"><i class="l"></i><i class="r"></i><i class="b"></i></div></div>
-<svg id="dims" aria-hidden="true"><path id="dA"/><path id="dB" class="g"/><text id="tA"></text><text id="tAs" class="s">longueur de lame</text><text id="tB" class="g"></text><text id="tBs" class="s">point d'équilibre depuis la garde</text></svg>
+<div id="scene"><canvas id="swordCanvas" aria-label="Three-dimensional katana, animated by scrolling" role="img"></canvas><div id="shade"><i class="l"></i><i class="r"></i><i class="b"></i></div></div>
+<svg id="dims" aria-hidden="true"><path id="dA"/><path id="dB" class="g"/><text id="tA"></text><text id="tAs" class="s">blade length</text><text id="tB" class="g"></text><text id="tBs" class="s">balance point from the guard</text></svg>
 <div id="veil" aria-hidden="true"><b></b><b></b><span></span></div>
 
-<nav id="nav"><a class="logo" href="#top">HAMON<em>刃紋</em></a><a href="#reserve" class="nav-cta">Réserver</a></nav>
-<ul id="rail" aria-label="Chapitres">
-  <li><a href="#drawStage">序<span>Le geste</span></a></li><li><a href="#acier">壱<span>L'acier</span></a></li><li><a href="#hamon">弐<span>Le hamon</span></a></li>
-  <li><a href="#equilibre">参<span>L'équilibre</span></a></li><li><a href="#fil">四<span>Le fil</span></a></li><li><a href="#rituel">伍<span>Le rituel</span></a></li><li><a href="#reserve">終<span>Réserver</span></a></li>
+<nav id="nav"><a class="logo" href="#top">HAMON<em>刃紋</em></a><a href="#reserve" class="nav-cta">Reserve</a></nav>
+<ul id="rail" aria-label="Chapters">
+  <li><a href="#drawStage">序<span>The movement</span></a></li><li><a href="#steel">壱<span>The steel</span></a></li><li><a href="#hamon">弐<span>The hamon</span></a></li>
+  <li><a href="#balance">参<span>The balance</span></a></li><li><a href="#edge">四<span>The edge</span></a></li><li><a href="#ritual">伍<span>The ritual</span></a></li><li><a href="#reserve">終<span>Reserve</span></a></li>
 </ul>
 
 <main id="top">
@@ -200,65 +200,65 @@
   <div class="side-vertical fadein" lang="ja">無双の一振り</div>
   <div class="hero-in" id="heroIn">
     <h1 aria-label="HAMON" data-letters>HAMON</h1>
-    <p class="hero-sub fadein">Mille plis. <em>Une âme.</em> Zéro compromis.</p>
+    <p class="hero-sub fadein">A thousand folds. <em>One soul.</em> Zero compromise.</p>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
 </section>
 
 <div class="draw-stage" id="drawStage"><div class="draw-sticky" id="caps">
-  <div class="cap pre" data-from="0" data-to="0.075"><small>Prologue</small><span data-words>Elle ne se montre qu'à ceux qui la méritent.</span></div>
-  <div class="cap pre" data-from="0.085" data-to="0.25"><small>Le dégainement</small><span data-words>Chaque geste du forgeron est resté dans l'acier.</span></div>
-  <div class="cap pre" data-from="0.31" data-to="0.385"><small>Le geste</small><span data-words>Elle ne tranche pas. Elle conclut.</span></div>
-  <div class="cap pre" data-from="0.93" data-to="1.01"><small>Le détail</small><span data-words>Regardez d'assez près, et l'acier raconte son histoire.</span></div>
+  <div class="cap pre" data-from="0" data-to="0.075"><small>Prologue</small><span data-words>She reveals herself only to those who deserve her.</span></div>
+  <div class="cap pre" data-from="0.085" data-to="0.25"><small>The draw</small><span data-words>Every gesture of the smith lives on in the steel.</span></div>
+  <div class="cap pre" data-from="0.31" data-to="0.385"><small>The movement</small><span data-words>She does not cut. She concludes.</span></div>
+  <div class="cap pre" data-from="0.93" data-to="1.01"><small>The detail</small><span data-words>Look closely enough, and the steel tells its story.</span></div>
 </div></div>
 
-<section class="chapter" id="acier" data-shade="l"><div class="pin"><div class="txt">
+<section class="chapter" id="steel" data-shade="l"><div class="pin"><div class="txt">
   <div class="num"><span lang="ja">壱 鋼</span></div>
-  <h2 data-words>L'acier plié mille fois</h2>
-  <p>Un lingot d'acier au carbone est chauffé, martelé, plié sur lui-même, encore et encore. <strong>Quinze plis</strong> suffisent à créer plus de <strong>32 000 couches</strong> de métal, chacune purgeant les impuretés de la précédente.</p>
-  <p style="--d:1">Le résultat n'est pas un acier plus dur. C'est un acier <strong>plus honnête</strong>, sans défaut caché dans ses couches.</p>
-  <div class="folds fx" style="--d:2"><canvas id="foldC"></canvas><div><span id="foldN">Aucun pli</span><span><b id="foldL">1</b> <span id="foldW">couche</span></span></div></div>
+  <h2 data-words>Steel folded a thousandfold</h2>
+  <p>A billet of carbon steel is heated, hammered and folded over on itself, again and again. <strong>Fifteen folds</strong> are enough to create more than <strong>32,000 layers</strong> of metal, each one purging the impurities of the last.</p>
+  <p style="--d:1">The result is not a harder steel. It is a <strong>more honest</strong> one, with no flaw hidden in its layers.</p>
+  <div class="folds fx" style="--d:2"><canvas id="foldC"></canvas><div><span id="foldN">No folds</span><span><b id="foldL">1</b> <span id="foldW">layer</span></span></div></div>
 </div></div></section>
 
 <section class="chapter right" id="hamon" data-shade="r"><div class="pin"><div class="txt">
   <div class="num"><span lang="ja">弐 刃紋</span></div>
-  <h2 data-words>Une ligne que personne ne peut reproduire</h2>
-  <p>Le hamon, cette ligne ondulée qui sépare le tranchant trempé du dos plus souple de la lame, est la signature de chaque katana. Il naît de l'argile posée avant la trempe, un geste que même les plus grands maîtres ne maîtrisaient qu'après vingt ans.</p>
-  <p style="--d:1">HAMON applique cette argile au <strong>micron près</strong>, guidé par un bras assisté par caméra qui suit le tracé dessiné par notre maître forgeron.</p>
-  <p class="hint" style="--d:2">Bougez la souris ou le doigt : c'est vous qui tenez la lampe.</p>
+  <h2 data-words>A line no one can reproduce</h2>
+  <p>The hamon, the wavy line that separates the hardened edge from the softer back of the blade, is the signature of every katana. It is born from clay applied before quenching, a gesture that even the greatest masters took twenty years to perfect.</p>
+  <p style="--d:1">HAMON applies that clay <strong>to the micron</strong>, with a camera-guided arm that follows the line drawn by our master smith.</p>
+  <p class="hint" style="--d:2">Move your mouse or finger: you are holding the lamp.</p>
 </div></div></section>
 
-<section class="chapter" id="equilibre" data-shade="b"><div class="pin">
-  <div class="top"><div class="txt"><div class="num"><span lang="ja">参 釣り合い</span></div><h2 data-words>L'équilibre au dixième de gramme</h2></div>
-  <div class="txt"><p>Un katana ne se juge pas à son tranchant seul, mais au point exact où la lame cesse de peser dans la main. Chaque HAMON est équilibré individuellement, en atelier, jusqu'à ce point précis.</p></div></div>
-  <div class="weight fx" style="--d:4"><b>1,02 kg</b>saya inclus</div>
+<section class="chapter" id="balance" data-shade="b"><div class="pin">
+  <div class="top"><div class="txt"><div class="num"><span lang="ja">参 釣り合い</span></div><h2 data-words>Balanced to a tenth of a gram</h2></div>
+  <div class="txt"><p>A katana is not judged by its edge alone, but by the exact point where the blade stops weighing on the hand. Each HAMON is balanced individually in the workshop, down to that precise point.</p></div></div>
+  <div class="weight fx" style="--d:4"><b>1.02 kg</b>saya included</div>
 </div></section>
 
-<section class="chapter" id="fil" data-shade="l"><div class="pin"><div class="txt">
+<section class="chapter" id="edge" data-shade="l"><div class="pin"><div class="txt">
   <div class="num"><span lang="ja">四 刃</span></div>
-  <h2 aria-label="Un fil qui tient sa promesse"><span class="cut" id="cut" aria-hidden="true"><span class="a">Un fil qui tient sa promesse</span><span class="b">Un fil qui tient sa promesse</span></span></h2>
-  <p>Testée sur des rouleaux de tatami omote gorgés d'eau, chaque lame HAMON doit réussir <strong>trois coupes nettes consécutives</strong> avant de quitter l'atelier. Chaque exemplaire, pas un sur dix.</p>
-  <p style="--d:1">La trempe différentielle durcit le tranchant et laisse le dos assez souple pour absorber un choc sans se briser.</p>
-  <div class="hard fx" style="--d:2"><div><b>61 HRC</b>au tranchant</div><div><b>40 HRC</b>au dos</div></div>
+  <h2 aria-label="An edge that keeps its promise"><span class="cut" id="cut" aria-hidden="true"><span class="a">An edge that keeps its promise</span><span class="b">An edge that keeps its promise</span></span></h2>
+  <p>Tested on water-soaked rolls of tatami omote, each HAMON blade must make <strong>three clean cuts in a row</strong> before leaving the workshop. Every blade, not one in ten.</p>
+  <p style="--d:1">Differential hardening makes the edge hard and leaves the back supple enough to absorb a blow without breaking.</p>
+  <div class="hard fx" style="--d:2"><div><b>61 HRC</b>at the edge</div><div><b>40 HRC</b>at the back</div></div>
 </div></div></section>
 
-<section class="chapter right" id="rituel" data-shade="r"><div class="pin"><div class="txt">
+<section class="chapter right" id="ritual" data-shade="r"><div class="pin"><div class="txt">
   <div class="num"><span lang="ja">伍 手技</span></div>
-  <h2 data-words>Ce n'est pas un objet qu'on range</h2>
-  <blockquote><p>« Une lame qu'on n'entretient pas s'éteint. Le geste de l'huile de girofle sur l'acier, une fois par mois, est la seule conversation que vous aurez jamais avec elle. »</p></blockquote>
-  <p style="--d:1">Kenji Arata, maître forgeron, atelier HAMON</p>
-  <p style="--d:2">Chaque lame est livrée dans un saya en bois de magnolia laqué à la main, avec un certificat numéroté et signé, un kit d'entretien traditionnel et l'accès à un atelier annuel de réaffûtage à vie.</p>
+  <h2 data-words>Not an object to put away</h2>
+  <blockquote><p>“A blade left untended fades away. Once a month, clove oil on the steel: it is the only conversation you will ever have with her.”</p></blockquote>
+  <p style="--d:1">Kenji Arata, master smith, HAMON workshop</p>
+  <p style="--d:2">Each blade comes in a hand-lacquered magnolia saya, with a numbered and signed certificate, a traditional care kit and lifetime access to a yearly sharpening workshop.</p>
 </div></div></section>
 
 <section class="chapter" id="reserve" data-shade="l"><div class="pin"><div class="txt">
   <div class="num"><span lang="ja">終 百八</span></div>
-  <h2 data-words>Choisissez votre numéro</h2>
-  <p>108 exemplaires, comme les 108 désirs terrestres de la tradition bouddhique. Chaque lame est numérotée à la main.</p>
-  <div id="grid" role="group" aria-label="Numéro de l'exemplaire"></div>
-  <div class="fx" style="--d:2"><button class="btn" id="ask" type="button">Demander une réservation</button><p id="said" role="status" style="opacity:1;transform:none"></p></div>
+  <h2 data-words>Choose your number</h2>
+  <p>108 blades, like the 108 earthly desires of Buddhist tradition. Each one is numbered by hand.</p>
+  <div id="grid" role="group" aria-label="Blade number"></div>
+  <div class="fx" style="--d:2"><button class="btn" id="ask" type="button">Request a reservation</button><p id="said" role="status" style="opacity:1;transform:none"></p></div>
 </div></div></section>
 </main>
-<footer><span>HAMON 刃紋</span><span>Forgé à la main, pensé pour durer sept générations. 2026</span></footer>
+<footer><span>HAMON 刃紋</span><span>Forged by hand, made to last seven generations. 2026</span></footer>
 
 <script>
 (()=>{var zp=Object.defineProperty;var kp=(s,t)=>{for(var e in t)zp(s,e,{get:t[e],enumerable:!0})};var Gu={};kp(Gu,{ACESFilmicToneMapping:()=>Vl,AddEquation:()=>ni,AddOperation:()=>jf,AdditiveAnimationBlendMode:()=>Nu,AdditiveBlending:()=>ar,AgXToneMapping:()=>Hl,AlphaFormat:()=>Ru,AlwaysCompare:()=>pp,AlwaysDepth:()=>Ja,AlwaysStencilFunc:()=>nh,AmbientLight:()=>Cl,AnimationAction:()=>Ol,AnimationClip:()=>Xi,AnimationLoader:()=>Uh,AnimationMixer:()=>$h,AnimationObjectGroup:()=>Jh,AnimationUtils:()=>Cy,ArcCurve:()=>Yo,ArrayCamera:()=>Uo,ArrowHelper:()=>vu,AttachedBindMode:()=>eh,Audio:()=>Nl,AudioAnalyser:()=>Yh,AudioContext:()=>qr,AudioListener:()=>Xh,AudioLoader:()=>Gh,AxesHelper:()=>yu,BackSide:()=>ze,BasicDepthPacking:()=>rp,BasicShadowMap:()=>Xp,BatchedMesh:()=>Ho,Bone:()=>Ar,BooleanKeyframeTrack:()=>Gn,Box2:()=>au,Box3:()=>Ce,Box3Helper:()=>_u,BoxGeometry:()=>Ni,BoxHelper:()=>gu,BufferAttribute:()=>ee,BufferGeometry:()=>Vt,BufferGeometryLoader:()=>Dl,ByteType:()=>Tu,Cache:()=>On,Camera:()=>bs,CameraHelper:()=>mu,CanvasTexture:()=>Ch,CapsuleGeometry:()=>jo,CatmullRomCurve3:()=>Zo,CineonToneMapping:()=>kl,CircleGeometry:()=>tl,ClampToEdgeWrapping:()=>nn,Clock:()=>Ps,Color:()=>rt,ColorKeyframeTrack:()=>Hr,ColorManagement:()=>Yt,CompressedArrayTexture:()=>Th,CompressedCubeTexture:()=>Ah,CompressedTexture:()=>Ts,CompressedTextureLoader:()=>Dh,ConeGeometry:()=>el,ConstantAlphaFactor:()=>$f,ConstantColorFactor:()=>Zf,Controls:()=>Su,CubeCamera:()=>Io,CubeReflectionMapping:()=>Vn,CubeRefractionMapping:()=>si,CubeTexture:()=>Fi,CubeTextureLoader:()=>Nh,CubeUVReflectionMapping:()=>Is,CubicBezierCurve:()=>Rr,CubicBezierCurve3:()=>Jo,CubicInterpolant:()=>Ml,CullFaceBack:()=>Qc,CullFaceFront:()=>Lf,CullFaceFrontBack:()=>Wp,CullFaceNone:()=>If,Curve:()=>Ke,CurvePath:()=>Qo,CustomBlending:()=>Df,CustomToneMapping:()=>tp,CylinderGeometry:()=>Cs,Cylindrical:()=>su,Data3DTexture:()=>vr,DataArrayTexture:()=>ys,DataTexture:()=>sn,DataTextureLoader:()=>Fh,DataUtils:()=>sg,DecrementStencilOp:()=>rm,DecrementWrapStencilOp:()=>om,DefaultLoadingManager:()=>Ip,DepthFormat:()=>Pi,DepthStencilFormat:()=>Di,DepthTexture:()=>br,DetachedBindMode:()=>ep,DirectionalLight:()=>Al,DirectionalLightHelper:()=>pu,DiscreteInterpolant:()=>Sl,DisplayP3ColorSpace:()=>Ql,DodecahedronGeometry:()=>nl,DoubleSide:()=>xn,DstAlphaFactor:()=>Gf,DstColorFactor:()=>Xf,DynamicCopyUsage:()=>Sm,DynamicDrawUsage:()=>gm,DynamicReadUsage:()=>vm,EdgesGeometry:()=>il,EllipseCurve:()=>As,EqualCompare:()=>hp,EqualDepth:()=>Ka,EqualStencilFunc:()=>um,EquirectangularReflectionMapping:()=>or,EquirectangularRefractionMapping:()=>lr,Euler:()=>$e,EventDispatcher:()=>rn,ExtrudeGeometry:()=>sl,FileLoader:()=>mn,Float16BufferAttribute:()=>uh,Float32BufferAttribute:()=>Mt,FloatType:()=>We,Fog:()=>No,FogExp2:()=>Do,FramebufferTexture:()=>Eh,FrontSide:()=>kn,Frustum:()=>Oi,GLBufferAttribute:()=>tu,GLSL1:()=>wm,GLSL3:()=>ih,GreaterCompare:()=>up,GreaterDepth:()=>ja,GreaterEqualCompare:()=>fp,GreaterEqualDepth:()=>Qa,GreaterEqualStencilFunc:()=>mm,GreaterStencilFunc:()=>fm,GridHelper:()=>du,Group:()=>ii,HalfFloatType:()=>ln,HemisphereLight:()=>wl,HemisphereLightHelper:()=>uu,IcosahedronGeometry:()=>rl,ImageBitmapLoader:()=>Hh,ImageLoader:()=>qi,ImageUtils:()=>Ro,IncrementStencilOp:()=>sm,IncrementWrapStencilOp:()=>am,InstancedBufferAttribute:()=>oi,InstancedBufferGeometry:()=>Ul,InstancedInterleavedBuffer:()=>jh,InstancedMesh:()=>Vo,Int16BufferAttribute:()=>ch,Int32BufferAttribute:()=>hh,Int8BufferAttribute:()=>ah,IntType:()=>Xl,InterleavedBuffer:()=>Es,InterleavedBufferAttribute:()=>Bi,Interpolant:()=>Vi,InterpolateDiscrete:()=>ur,InterpolateLinear:()=>Co,InterpolateSmooth:()=>Wa,InvertStencilOp:()=>lm,KeepStencilOp:()=>bi,KeyframeTrack:()=>Qe,LOD:()=>Bo,LatheGeometry:()=>Dr,Layers:()=>Ms,LessCompare:()=>cp,LessDepth:()=>$a,LessEqualCompare:()=>Fu,LessEqualDepth:()=>Li,LessEqualStencilFunc:()=>dm,LessStencilFunc:()=>hm,Light:()=>En,LightProbe:()=>Il,Line:()=>wn,Line3:()=>ou,LineBasicMaterial:()=>Re,LineCurve:()=>Pr,LineCurve3:()=>$o,LineDashedMaterial:()=>yl,LineLoop:()=>Xo,LineSegments:()=>on,LinearDisplayP3ColorSpace:()=>Jr,LinearFilter:()=>_e,LinearInterpolant:()=>Vr,LinearMipMapLinearFilter:()=>Jp,LinearMipMapNearestFilter:()=>Zp,LinearMipmapLinearFilter:()=>yn,LinearMipmapNearestFilter:()=>$s,LinearSRGBColorSpace:()=>Xn,LinearToneMapping:()=>Bl,LinearTransfer:()=>fr,Loader:()=>De,LoaderUtils:()=>Xr,LoadingManager:()=>Gr,LoopOnce:()=>np,LoopPingPong:()=>sp,LoopRepeat:()=>ip,LuminanceAlphaFormat:()=>Lu,LuminanceFormat:()=>Iu,MOUSE:()=>Hp,Material:()=>Te,MaterialLoader:()=>Ll,MathUtils:()=>Vm,Matrix2:()=>ru,Matrix3:()=>zt,Matrix4:()=>Pt,MaxEquation:()=>Bf,Mesh:()=>oe,MeshBasicMaterial:()=>an,MeshDepthMaterial:()=>wr,MeshDistanceMaterial:()=>Er,MeshLambertMaterial:()=>xl,MeshMatcapMaterial:()=>vl,MeshNormalMaterial:()=>_l,MeshPhongMaterial:()=>ml,MeshPhysicalMaterial:()=>pl,MeshStandardMaterial:()=>kr,MeshToonMaterial:()=>gl,MinEquation:()=>Of,MirroredRepeatWrapping:()=>hr,MixOperation:()=>Qf,MultiplyBlending:()=>th,MultiplyOperation:()=>Yr,NearestFilter:()=>we,NearestMipMapLinearFilter:()=>Yp,NearestMipMapNearestFilter:()=>qp,NearestMipmapLinearFilter:()=>ds,NearestMipmapNearestFilter:()=>Eu,NeutralToneMapping:()=>Gl,NeverCompare:()=>lp,NeverDepth:()=>Za,NeverStencilFunc:()=>cm,NoBlending:()=>pn,NoColorSpace:()=>Dn,NoToneMapping:()=>Bn,NormalAnimationBlendMode:()=>Kl,NormalBlending:()=>Ri,NotEqualCompare:()=>dp,NotEqualDepth:()=>to,NotEqualStencilFunc:()=>pm,NumberKeyframeTrack:()=>Hi,Object3D:()=>Qt,ObjectLoader:()=>Vh,ObjectSpaceNormalMap:()=>op,OctahedronGeometry:()=>Br,OneFactor:()=>kf,OneMinusConstantAlphaFactor:()=>Kf,OneMinusConstantColorFactor:()=>Jf,OneMinusDstAlphaFactor:()=>Wf,OneMinusDstColorFactor:()=>qf,OneMinusSrcAlphaFactor:()=>Ya,OneMinusSrcColorFactor:()=>Hf,OrthographicCamera:()=>ai,P3Primaries:()=>mr,PCFShadowMap:()=>wu,PCFSoftShadowMap:()=>Uf,PMREMGenerator:()=>Sr,Path:()=>zi,PerspectiveCamera:()=>ve,Plane:()=>_n,PlaneGeometry:()=>ws,PlaneHelper:()=>xu,PointLight:()=>Tl,PointLightHelper:()=>hu,Points:()=>qo,PointsMaterial:()=>Cr,PolarGridHelper:()=>fu,PolyhedronGeometry:()=>li,PositionalAudio:()=>qh,PropertyBinding:()=>ie,PropertyMixer:()=>Fl,QuadraticBezierCurve:()=>Ir,QuadraticBezierCurve3:()=>Lr,Quaternion:()=>Ue,QuaternionKeyframeTrack:()=>Gi,QuaternionLinearInterpolant:()=>bl,RED_GREEN_RGTC2_Format:()=>To,RED_RGTC1_Format:()=>Du,REVISION:()=>Vp,RGBADepthPacking:()=>ap,RGBAFormat:()=>Be,RGBAIntegerFormat:()=>$l,RGBA_ASTC_10x10_Format:()=>yo,RGBA_ASTC_10x5_Format:()=>_o,RGBA_ASTC_10x6_Format:()=>xo,RGBA_ASTC_10x8_Format:()=>vo,RGBA_ASTC_12x10_Format:()=>Mo,RGBA_ASTC_12x12_Format:()=>So,RGBA_ASTC_4x4_Format:()=>lo,RGBA_ASTC_5x4_Format:()=>co,RGBA_ASTC_5x5_Format:()=>ho,RGBA_ASTC_6x5_Format:()=>uo,RGBA_ASTC_6x6_Format:()=>fo,RGBA_ASTC_8x5_Format:()=>po,RGBA_ASTC_8x6_Format:()=>mo,RGBA_ASTC_8x8_Format:()=>go,RGBA_BPTC_Format:()=>er,RGBA_ETC2_EAC_Format:()=>oo,RGBA_PVRTC_2BPPV1_Format:()=>so,RGBA_PVRTC_4BPPV1_Format:()=>io,RGBA_S3TC_DXT1_Format:()=>Qs,RGBA_S3TC_DXT3_Format:()=>js,RGBA_S3TC_DXT5_Format:()=>tr,RGBDepthPacking:()=>tm,RGBFormat:()=>Pu,RGBIntegerFormat:()=>$p,RGB_BPTC_SIGNED_Format:()=>bo,RGB_BPTC_UNSIGNED_Format:()=>wo,RGB_ETC1_Format:()=>ro,RGB_ETC2_Format:()=>ao,RGB_PVRTC_2BPPV1_Format:()=>no,RGB_PVRTC_4BPPV1_Format:()=>eo,RGB_S3TC_DXT1_Format:()=>Ks,RGDepthPacking:()=>em,RGFormat:()=>Uu,RGIntegerFormat:()=>Jl,RawShaderMaterial:()=>Rs,Ray:()=>ri,Raycaster:()=>eu,Rec709Primaries:()=>pr,RectAreaLight:()=>Rl,RedFormat:()=>Zl,RedIntegerFormat:()=>Zr,ReinhardToneMapping:()=>zl,RenderTarget:()=>Po,RepeatWrapping:()=>cr,ReplaceStencilOp:()=>im,ReverseSubtractEquation:()=>Ff,RingGeometry:()=>al,SIGNED_RED_GREEN_RGTC2_Format:()=>Ao,SIGNED_RED_RGTC1_Format:()=>Eo,SRGBColorSpace:()=>en,SRGBTransfer:()=>se,Scene:()=>Fo,ShaderChunk:()=>Ht,ShaderLib:()=>fn,ShaderMaterial:()=>pe,ShadowMaterial:()=>fl,Shape:()=>zn,ShapeGeometry:()=>ol,ShapePath:()=>Mu,ShapeUtils:()=>Sn,ShortType:()=>Au,Skeleton:()=>ko,SkeletonHelper:()=>cu,SkinnedMesh:()=>zo,Source:()=>Fn,Sphere:()=>Ee,SphereGeometry:()=>zr,Spherical:()=>iu,SphericalHarmonics3:()=>Pl,SplineCurve:()=>Ur,SpotLight:()=>El,SpotLightHelper:()=>lu,Sprite:()=>Oo,SpriteMaterial:()=>Tr,SrcAlphaFactor:()=>qa,SrcAlphaSaturateFactor:()=>Yf,SrcColorFactor:()=>Vf,StaticCopyUsage:()=>Mm,StaticDrawUsage:()=>gr,StaticReadUsage:()=>xm,StereoCamera:()=>Wh,StreamCopyUsage:()=>bm,StreamDrawUsage:()=>_m,StreamReadUsage:()=>ym,StringKeyframeTrack:()=>Wn,SubtractEquation:()=>Nf,SubtractiveBlending:()=>jc,TOUCH:()=>Gp,TangentSpaceNormalMap:()=>ci,TetrahedronGeometry:()=>ll,Texture:()=>xe,TextureLoader:()=>Oh,TextureUtils:()=>Fv,TorusGeometry:()=>cl,TorusKnotGeometry:()=>hl,Triangle:()=>vn,TriangleFanDrawMode:()=>jp,TriangleStripDrawMode:()=>Qp,TrianglesDrawMode:()=>Kp,TubeGeometry:()=>ul,UVMapping:()=>Wl,Uint16BufferAttribute:()=>yr,Uint32BufferAttribute:()=>Mr,Uint8BufferAttribute:()=>oh,Uint8ClampedBufferAttribute:()=>lh,Uniform:()=>Kh,UniformsGroup:()=>Qh,UniformsLib:()=>lt,UniformsUtils:()=>qn,UnsignedByteType:()=>bn,UnsignedInt248Type:()=>Ui,UnsignedInt5999Type:()=>Cu,UnsignedIntType:()=>Hn,UnsignedShort4444Type:()=>ql,UnsignedShort5551Type:()=>Yl,UnsignedShortType:()=>xs,VSMShadowMap:()=>gn,Vector2:()=>X,Vector3:()=>T,Vector4:()=>Jt,VectorKeyframeTrack:()=>Wi,VideoTexture:()=>wh,WebGL3DRenderTarget:()=>rh,WebGLArrayRenderTarget:()=>sh,WebGLCoordinateSystem:()=>Mn,WebGLCubeRenderTarget:()=>Lo,WebGLMultipleRenderTargets:()=>bu,WebGLRenderTarget:()=>ye,WebGLRenderer:()=>Mh,WebGLUtils:()=>wp,WebGPUCoordinateSystem:()=>_r,WireframeGeometry:()=>dl,WrapAroundEnding:()=>dr,ZeroCurvatureEnding:()=>Ti,ZeroFactor:()=>zf,ZeroSlopeEnding:()=>Ai,ZeroStencilOp:()=>nm,createCanvasElement:()=>gp});/**
@@ -6642,8 +6642,8 @@ const roll = 0.10 * bump(p, 0.557, 0.018) - 0.09 * bump(p, 0.643, 0.018) + 0.11 
   // the 108
   const grid = $('#grid'), ask = $('#ask'), said = $('#said'); let pick = 0;
   for (let n = 1; n <= 108; n++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.style.setProperty('--k', ((n - 1) % 18) * 3 + Math.floor((n - 1) / 18) * 5); b.setAttribute('aria-pressed', 'false'); grid.append(b); }
-  grid.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; grid.querySelectorAll('[aria-pressed=true]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); pick = +b.textContent; ask.textContent = 'Demander le n° ' + pick; said.textContent = ''; });
-  ask.addEventListener('click', () => { said.textContent = pick ? 'Le n° ' + pick + ' est noté sur cette page. Site de démonstration : aucune demande n\u2019est envoyée.' : 'Choisissez d\u2019abord un numéro dans la grille.'; });
+  grid.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; grid.querySelectorAll('[aria-pressed=true]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); pick = +b.textContent; ask.textContent = 'Request No. ' + pick; said.textContent = ''; });
+  ask.addEventListener('click', () => { said.textContent = pick ? 'No. ' + pick + ' is noted on this page. This is a demo site: no request is sent.' : 'Choose a number in the grid first.'; });
 
   // folding: every fold doubles the layers
   const fc = $('#foldC'), fg = fc.getContext('2d'); let foldShown = -1;
@@ -6655,7 +6655,7 @@ const roll = 0.10 * bump(p, 0.557, 0.018) - 0.09 * bump(p, 0.643, 0.018) + 0.11 
       for (let y = 0; y < H; y++) { const v = clamp(y / H + wob * Math.sin(Math.PI * y / H) * 4, 0, 0.99999), a = v * L; let c = 0, m = Math.min(4, Math.max(1, Math.ceil(L / H * 2))); for (let q = 0; q < m; q++) c += col(Math.floor(a + q * L / H / m)); c = n ? 0.32 + (c / m - 0.5) * (0.62 / Math.sqrt(m)) : 0.34;
         const k = (y * W + x) * 4, g = c * sheen * 330; px[k] = g * 0.95; px[k + 1] = g; px[k + 2] = g * 1.09; px[k + 3] = 255; } }
     fg.putImageData(img, 0, 0);
-    $('#foldN').textContent = n ? n + (n > 1 ? ' plis' : ' pli') : 'Aucun pli'; $('#foldL').textContent = L.toLocaleString('fr-FR'); $('#foldW').textContent = L > 1 ? 'couches' : 'couche';
+    $('#foldN').textContent = n ? n + (n > 1 ? ' folds' : ' fold') : 'No folds'; $('#foldL').textContent = L.toLocaleString('en-US'); $('#foldW').textContent = L > 1 ? 'layers' : 'layer';
   }
 
   // the title of chapter 4 is cut along its own diagonal
@@ -6700,7 +6700,7 @@ const roll = 0.10 * bump(p, 0.557, 0.018) - 0.09 * bump(p, 0.643, 0.018) + 0.11 
     dA.setAttribute('d', `M${f(g[0])},${f(y - 7)}V${f(y + 7)}M${f(g[0])},${f(y)}H${f(x)}M${f(x)},${f(y - 7)}V${f(y + 7)}`);
     const yb = bal[1] - o * 0.95; dB.setAttribute('d', `M${f(bal[0])},${f(bal[1] - 12)}V${f(bal[1] - 12 + (yb - bal[1] + 12) * e)}M${f(bal[0] - 7)},${f(bal[1] - 5)}l7,-9l7,9z`);
     const put = (t, X, Y, s) => { t.setAttribute('x', f(X)); t.setAttribute('y', f(Y)); if (s !== undefined && t.textContent !== s) t.textContent = s; };
-    const n = (v) => (v * e).toFixed(1).replace('.', ',') + ' cm';
+    const n = (v) => (v * e).toFixed(1) + ' cm';
     put(txt[0], (tip[0] + g[0]) / 2, y + 34, n(73.5)); put(txt[1], (tip[0] + g[0]) / 2, y + 56); put(txt[2], bal[0], yb - 34, n(28.4)); put(txt[3], bal[0], yb - 12);
   }
 

@@ -2,7 +2,7 @@
   "name": "hamon",
   "version": "1.0.0",
   "private": true,
-  "description": "HAMON 刃紋 : un katana en 3D temps réel, animé par le défilement",
+  "description": "HAMON 刃紋: a real-time 3D katana animated by scrolling",
   "scripts": { "build": "node build.js" },
   "devDependencies": { "esbuild": "0.28.2", "three": "0.169.0" }
 }

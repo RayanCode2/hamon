@@ -2,14 +2,12 @@
 
 A showcase site for an imaginary katana. The sword is rendered in real-time 3D and stays on screen for the whole page: scrolling draws it, swings it through four cuts, lays it on the floor, then returns it to its scabbard.
 
-![Close-up of the guard](docs/garde.jpg)
+![Close-up of the guard](docs/guard.jpg)
 
 | | |
 |---|---|
-| ![Opening](docs/ouverture.jpg) | ![The hamon](docs/hamon.jpg) |
-| ![The ritual](docs/rituel.jpg) | ![Choosing a number](docs/reservation.jpg) |
-
-> The site's text is in French.
+| ![Opening](docs/opening.jpg) | ![The hamon](docs/hamon.jpg) |
+| ![The ritual](docs/ritual.jpg) | ![Choosing a number](docs/reservation.jpg) |
 
 ## View the site
 
